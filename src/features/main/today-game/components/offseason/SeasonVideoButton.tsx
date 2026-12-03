@@ -6,7 +6,7 @@ const SeasonVideoButton = () => {
       href="영상 URL"
       target="_blank"
       rel="noopener noreferrer"
-      className="bg-surface hover:border-brand hover:bg-warning-soft flex w-full items-center justify-center gap-2 rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold shadow-sm transition-colors sm:w-fit sm:gap-3 sm:px-6 sm:text-sm"
+      className="bg-surface hover:border-brand hover:bg-warning-soft flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-full border border-gray-200 px-4 py-2 text-xs font-semibold shadow-sm transition-colors sm:w-fit sm:gap-3 sm:px-6 sm:text-sm"
     >
       <CirclePlay className="text-text-muted size-5 shrink-0 sm:size-6" />
       <span>시즌 중 서비스 사용 영상 보기</span>
