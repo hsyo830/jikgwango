@@ -9,6 +9,7 @@ import NoResult from "@/src/components/common/NoResult";
 import { KboGame } from "@/src/types/todayGames";
 
 import GameCard from "./GameCard";
+import OffseasonTodayGame from "./offseason/offseason-todaygame";
 
 type TodayGameSliderProps = {
   games: KboGame[];
@@ -53,7 +54,8 @@ const TodayGameSlider = ({ games }: TodayGameSliderProps) => {
       </div>
       {NoGameToday && (
         <div className="md:mb-5 lg:mb-10">
-          <NoResult message="오늘 예정된 경기가 없습니다." />
+          {/* <NoResult message="오늘 예정된 경기가 없습니다." /> */}
+          <OffseasonTodayGame />
         </div>
       )}
     </>
