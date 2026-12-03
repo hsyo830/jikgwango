@@ -10,6 +10,7 @@ import SwiperNavButton from "@/src/components/common/SwiperNavButton";
 import { Stadium } from "@/src/types/stadium";
 import { KboGame } from "@/src/types/todayGames";
 
+import OffseasonWeather from "./components/offseason/Offseason-weather";
 import StadiumWeatherCard from "./components/StadiumWeatherCard";
 
 type StadiumTodayWeatherSliderProps = {
@@ -23,13 +24,20 @@ const StadiumTodayWeatherSlider = ({
 }: StadiumTodayWeatherSliderProps) => {
   const NoGameToday = gamesData.length === 0;
 
-  if (NoGameToday) {
+  const today = new Date();
+  const offseasonEnd = new Date("2027-03-26T23:59:59.999+09:00");
+
+  const isOffseason = today <= offseasonEnd;
+
+  if (NoGameToday && !isOffseason) {
     return (
       <div className="md:mb-5 lg:mb-10">
         <NoResult message="오늘 예정된 경기가 없어 날씨 정보를 제공하지 않습니다." />
       </div>
     );
   }
+
+  if (isOffseason) return <OffseasonWeather />;
 
   return (
     <div>

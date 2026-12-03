@@ -9,6 +9,7 @@ import NoResult from "@/src/components/common/NoResult";
 import { KboGame } from "@/src/types/todayGames";
 
 import GameCard from "./GameCard";
+import OffseasonTodayGame from "./offseason/offseason-todaygame";
 
 type TodayGameSliderProps = {
   games: KboGame[];
@@ -18,6 +19,13 @@ const TodayGameSlider = ({ games }: TodayGameSliderProps) => {
   const NoGameToday = games.length === 0;
 
   const SLIDES_PER_VIEW = 3;
+
+  const today = new Date();
+  const offseasonEnd = new Date("2027-03-26T23:59:59.999+09:00");
+
+  const isOffseason = today <= offseasonEnd;
+
+  if (isOffseason) return <OffseasonTodayGame />;
 
   return (
     <>
