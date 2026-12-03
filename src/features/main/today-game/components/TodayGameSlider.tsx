@@ -20,6 +20,13 @@ const TodayGameSlider = ({ games }: TodayGameSliderProps) => {
 
   const SLIDES_PER_VIEW = 3;
 
+  const today = new Date();
+  const offseasonEnd = new Date("2027-03-26T23:59:59.999+09:00");
+
+  const isOffseason = today <= offseasonEnd;
+
+  if (isOffseason) return <OffseasonTodayGame />;
+
   return (
     <>
       {/* 모바일 */}
@@ -54,8 +61,7 @@ const TodayGameSlider = ({ games }: TodayGameSliderProps) => {
       </div>
       {NoGameToday && (
         <div className="md:mb-5 lg:mb-10">
-          {/* <NoResult message="오늘 예정된 경기가 없습니다." /> */}
-          <OffseasonTodayGame />
+          <NoResult message="오늘 예정된 경기가 없습니다." />
         </div>
       )}
     </>
