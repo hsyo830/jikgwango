@@ -7,6 +7,8 @@ import CcbyImage from "@/public/license/license-ccby.png";
 import Logo from "../common/Logo";
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer>
       <div className="bg-surface-2 border-border mt-15 flex flex-col justify-between gap-3 border-t p-5 md:flex-row md:items-center md:gap-5 md:p-10">
@@ -67,7 +69,7 @@ const Footer = () => {
       </div>
 
       <div className="bg-sidebar-surface text-inverse flex items-center justify-between px-5 py-5 text-xs md:px-10 md:text-sm">
-        ⓒ 2027 JikgwanGo. All rights reserved.
+        ⓒ {currentYear} JikgwanGo. All rights reserved.
       </div>
     </footer>
   );
