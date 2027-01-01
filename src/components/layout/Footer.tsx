@@ -67,7 +67,7 @@ const Footer = () => {
       </div>
 
       <div className="bg-sidebar-surface text-inverse flex items-center justify-between px-5 py-5 text-xs md:px-10 md:text-sm">
-        ⓒ 2026 JikgwanGo. All rights reserved.
+        ⓒ 2027 JikgwanGo. All rights reserved.
       </div>
     </footer>
   );
